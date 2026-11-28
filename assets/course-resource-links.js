@@ -6,7 +6,7 @@
       code: "MAP",
       title: "知识图谱",
       description: "浏览课程模块、章节、知识点及其关联关系",
-      href: "./knowledge-map/"
+      href: "./knowledge-map/?release=20261128-final"
     },
     {
       code: "TREE",
