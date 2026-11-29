@@ -1,10 +1,7 @@
 .portal-return,
 .back-button {
   --return-accent: #8b3443;
-  position: fixed;
-  top: max(14px, env(safe-area-inset-top));
-  left: max(14px, env(safe-area-inset-left));
-  z-index: 1000;
+  position: static;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -71,7 +68,11 @@
 
 .portal-return--student { --return-accent: #1769c2; }
 .portal-return--spider { --return-accent: #7c3aed; }
-.experience-header { min-height: 44px; }
+.experience-header {
+  width: min(1076px, 100%);
+  max-width: 1076px !important;
+  min-height: 44px;
+}
 
 @media (max-width: 640px) {
   .portal-return,
@@ -83,7 +84,12 @@
     font-size: 12px;
   }
 
-  .experience-header { min-height: 40px; }
+  .experience-header {
+    width: calc(100% + 8px);
+    min-height: 40px;
+    margin-left: -4px;
+    margin-right: -4px;
+  }
 
   .portal-return i,
   .back-button i {
