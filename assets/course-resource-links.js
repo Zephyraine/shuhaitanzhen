@@ -60,4 +60,20 @@
   observer.observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
   else mount();
+
+  document.addEventListener("click", function (event) {
+    var trigger = event.target.closest("button, a");
+    if (!trigger) return;
+    var label = (trigger.textContent || "").replace(/\s+/g, "");
+    var target = "";
+    var isCourse = trigger.closest(".mobile-section--course, .reference-entry--course");
+    var isPractice = trigger.closest(".mobile-section--projects, .reference-entry--projects");
+    if (isCourse || label.indexOf("课程探索") !== -1) target = "./knowledge-tree/?release=student-center-20261129";
+    if (isPractice || label.indexOf("课程实践") !== -1) target = "./spiderlab/?release=20261129";
+    if (!target) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
+    window.location.assign(target);
+  }, true);
 })();
