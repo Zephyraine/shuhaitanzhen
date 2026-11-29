@@ -211,7 +211,7 @@ button{cursor:pointer}
 .danger{border-color:#f0c8d2;color:#b23a56;background:#fff}
 .bottomnav{
   position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;
-  width:min(820px,calc(100% - 32px));display:grid;grid-template-columns:repeat(5,1fr);
+  width:min(980px,calc(100% - 24px));display:grid;grid-template-columns:repeat(7,1fr);
   background:rgba(255,255,255,.96);border:1px solid #dfe8f5;border-radius:18px;
   box-shadow:0 12px 36px rgba(20,48,100,.15);backdrop-filter:blur(16px);
   padding:7px;
@@ -219,6 +219,10 @@ button{cursor:pointer}
 .navbtn{border:0;background:transparent;border-radius:13px;padding:8px 4px;color:#7b8aa3;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:650;text-decoration:none}
 .navbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .navbtn.on{color:#1467ff;background:#edf4ff}
+.map-embed{height:calc(100vh - 182px);min-height:620px;margin:22px 0 0;border:1px solid #dfe8f5;border-radius:18px;overflow:hidden;background:#f4f8ff;box-shadow:0 12px 36px rgba(20,48,100,.08)}
+.map-embed iframe{display:block;width:100%;height:100%;border:0;background:#f4f8ff}
+body.map-mode{overflow:hidden}
+body.map-mode .app{padding-bottom:0}
 .toast{
   position:fixed;left:50%;bottom:98px;transform:translate(-50%,20px);z-index:80;
   background:#172033;color:#fff;border-radius:10px;padding:10px 15px;font-size:12.5px;
@@ -278,8 +282,21 @@ button{cursor:pointer}
   .statgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stat{min-width:0;overflow:hidden}
   .stat b{font-size:18px}
-  .bottomnav{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .bottomnav{grid-template-columns:repeat(7,minmax(0,1fr))}
   .navbtn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .map-embed{height:calc(100vh - 132px);min-height:520px;margin-top:10px;border-radius:14px}
+}
+
+@media(max-width:520px){
+  .topbar{gap:7px}
+  .brand{gap:7px;min-width:0}
+  .brand b{font-size:15px;white-space:nowrap}
+  .logo{width:36px;height:36px;border-radius:11px;font-size:17px}
+  .top-avatar{display:none}
+  .back-to-portal{margin-left:auto;flex:none;padding:0 9px;font-size:10.5px}
+  .bottomnav{width:100%;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+  .navbtn{padding:6px 0;font-size:8.5px;letter-spacing:-.3px}
+  .navbtn svg{width:17px;height:17px}
 }
 
 .modgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -557,9 +574,15 @@ button{cursor:pointer}
   <button class="navbtn" data-tab="tree" onclick="go('tree')">
     <svg viewBox="0 0 24 24"><path d="M12 3v5"/><path d="M6 21v-4h12v4"/><path d="M6 17v-4h12v4"/><path d="M4 8h16"/></svg><span>知识树</span>
   </button>
-  <a class="navbtn" href="../knowledge-map/?release=20261128-final2" aria-label="打开知识图谱">
+  <button class="navbtn" data-tab="mapgraph" onclick="go('mapgraph')" aria-label="打开知识图谱">
     <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="m8 7.5 2.8 7.8M16 7.5l-2.8 7.8M8.5 6h7"/></svg><span>知识图谱</span>
-  </a>
+  </button>
+  <button class="navbtn" data-tab="knowledge" onclick="go('knowledge')" aria-label="打开知识点">
+    <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 4v16M11 8h5M11 12h5"/></svg><span>知识点</span>
+  </button>
+  <button class="navbtn" data-tab="issues" onclick="go('issues')" aria-label="打开导入问题">
+    <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span>导入问题</span>
+  </button>
   <button class="navbtn" data-tab="practice" onclick="goPracticeAll()">
     <svg viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16v4z"/><path d="m14 6 4 4"/></svg><span>练习题</span>
   </button>
@@ -747,6 +770,7 @@ function setNav(){
   document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("on", b.dataset.tab===state.tab));
   const app=document.querySelector(".app");
   if(app) app.classList.toggle("tree-wide", state.screen==="tab" && state.tab==="tree");
+  document.body.classList.toggle("map-mode", state.screen==="tab" && ["mapgraph","knowledge","issues"].includes(state.tab));
   const a=document.getElementById("topAvatar");
   if(a){ a.textContent=initials(); }
 }
@@ -758,8 +782,17 @@ function render(){
   if(state.screen==="graph"){ v.innerHTML=renderGraph(); renderMermaidGraph(); return; }
   if(state.tab==="home") v.innerHTML=renderHome();
   else if(state.tab==="tree") v.innerHTML=renderTree();
+  else if(state.tab==="mapgraph") v.innerHTML=renderMapSection("graph");
+  else if(state.tab==="knowledge") v.innerHTML=renderMapSection("knowledge");
+  else if(state.tab==="issues") v.innerHTML=renderMapSection("issues");
   else if(state.tab==="practice") v.innerHTML=renderPractice();
   else v.innerHTML=renderProfile();
+}
+
+function renderMapSection(route){
+  return `<section class="map-embed" aria-label="${route==='graph'?'知识图谱':route==='knowledge'?'知识点':'导入问题'}">
+    <iframe title="${route==='graph'?'知识图谱':route==='knowledge'?'知识点':'导入问题'}" src="../knowledge-map/?embedded=1&release=unified-20261129#/${route}" loading="eager"></iframe>
+  </section>`;
 }
 
 /* ---------- home ---------- */

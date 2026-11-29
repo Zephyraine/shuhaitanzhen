@@ -3443,7 +3443,14 @@ body.quiz-open .nav-link.active:not(#nav-quiz){color:#7b8aa3!important;backgroun
   .quiz-nav-link::after{right:calc(50% - 19px)!important;transform:scale(.86)}
 }
 
+html.embedded body,html.embedded body.dark-graph{background:transparent!important;min-height:100%!important}
+html.embedded .site-header,html.embedded .nav-links,html.embedded .site-footer{display:none!important}
+html.embedded .page-shell{width:100%!important;max-width:none!important;margin:0!important;padding:14px 12px 28px!important}
+html.embedded .quiz-view{inset:0!important}
+html.embedded .quiz-shell{padding-top:14px!important;padding-bottom:28px!important}
+
 </style>
+<script>if(new URLSearchParams(location.search).get("embedded")==="1")document.documentElement.classList.add("embedded");</script>
 </head>
 <body>
   <header class="site-header">
