@@ -44,14 +44,6 @@ button{cursor:pointer}
   border:1px solid #d6e4fb;background:#eaf2ff;color:#1467ff;
   display:grid;place-items:center;font-weight:800;
 }
-.back-to-portal{
-  margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:38px;
-  padding:0 14px;border:1px solid #d9e5f5;border-radius:999px;background:#fff;
-  color:#28415f;text-decoration:none;font-size:12px;font-weight:700;
-  box-shadow:0 5px 16px rgba(22,56,112,.06);
-}
-.back-to-portal:hover{border-color:#1467ff;color:#1467ff}
-.back-to-portal+.top-avatar{margin-left:0}
 .eyebrow{font-size:11px;letter-spacing:2px;color:#1467ff;font-weight:800;text-transform:uppercase}
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:32px 0 20px}
 .page-head h1{font-size:32px;line-height:1.15;letter-spacing:-.7px}
@@ -233,7 +225,6 @@ body.map-mode .app{padding-bottom:0}
 @media(max-width:800px){
   .app{padding:0 14px 118px}
   .topbar{height:64px}
-  .back-to-portal{height:34px;padding:0 10px;font-size:11px;gap:5px}
   .brand b{font-size:17px}.brand small{font-size:10px}
   .logo{width:39px;height:39px;font-size:18px}
   .page-head{padding:22px 0 16px;align-items:flex-start;flex-direction:column;gap:12px}
@@ -293,7 +284,7 @@ body.map-mode .app{padding-bottom:0}
   .brand b{font-size:15px;white-space:nowrap}
   .logo{width:36px;height:36px;border-radius:11px;font-size:17px}
   .top-avatar{display:none}
-  .back-to-portal{margin-left:auto;flex:none;padding:0 9px;font-size:10.5px}
+  .portal-return{flex:none}
   .bottomnav{width:100%;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
   .navbtn{padding:6px 0;font-size:8.5px;letter-spacing:-.3px}
   .navbtn svg{width:17px;height:17px}
@@ -553,15 +544,16 @@ body.map-mode .app{padding-bottom:0}
   .ntCatLabel{font-size:11px}
 }
 </style>
+<link rel="stylesheet" href="../assets/portal-return.css">
 </head>
 <body>
 <div class="app">
   <header class="topbar">
+    <a class="portal-return" href="../" aria-label="返回数海探真总首页"><i aria-hidden="true">←</i><span>返回数海探真</span></a>
     <div class="brand">
       <div class="logo">数</div>
       <div><b>数海探真</b></div>
     </div>
-    <a class="back-to-portal" href="../" aria-label="返回数海探真总首页"><span aria-hidden="true">←</span><span>返回数海探真</span></a>
     <button class="top-avatar" id="topAvatar" onclick="go('profile')">姚</button>
   </header>
   <main id="view"></main>

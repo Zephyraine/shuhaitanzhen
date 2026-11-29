@@ -10,20 +10,13 @@
     .shell{display:grid;grid-template-rows:58px minmax(0,1fr);width:100%;height:100%}
     .portalbar{display:flex;align-items:center;padding:0 max(18px,env(safe-area-inset-left));background:#f3f6ff;border-bottom:1px solid rgba(91,110,145,.13)}
     iframe{display:block;width:100%;height:100%;border:0;background:#f3f6ff}
-    .back{
-      display:inline-flex;align-items:center;gap:9px;height:43px;padding:0 16px 0 11px;
-      color:#283650;text-decoration:none;font-size:14px;font-weight:700;background:rgba(255,255,255,.94);
-      border:1px solid rgba(91,110,145,.22);border-radius:999px;box-shadow:0 9px 28px rgba(35,48,82,.14);
-      backdrop-filter:blur(14px)
-    }
-    .back i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#7c3aed;color:#fff;font-style:normal;font-size:15px}
-    .back:hover{border-color:#8b5cf6;color:#6d28d9}
-    @media(max-width:640px){.shell{grid-template-rows:52px minmax(0,1fr)}.portalbar{padding:0 max(10px,env(safe-area-inset-left))}.back{height:38px;padding-right:12px;font-size:12px}.back i{width:22px;height:22px}}
+    @media(max-width:640px){.shell{grid-template-rows:52px minmax(0,1fr)}.portalbar{padding:0 max(10px,env(safe-area-inset-left))}}
   </style>
+  <link rel="stylesheet" href="../assets/portal-return.css">
 </head>
 <body>
   <div class="shell">
-    <div class="portalbar"><a class="back" href="../" aria-label="返回数海探真总首页"><i aria-hidden="true">←</i><span>返回数海探真</span></a></div>
+    <div class="portalbar"><a class="portal-return" href="../" aria-label="返回数海探真总首页"><i aria-hidden="true">←</i><span>返回数海探真</span></a></div>
     <iframe src="https://zephyraine.github.io/spiderlab-crawler-lab/?embed=shuhaitanzhen-20261129" title="数海探真爬虫实验室" allow="clipboard-read; clipboard-write" loading="eager"></iframe>
   </div>
 </body>
