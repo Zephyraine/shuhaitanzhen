@@ -1,5 +1,10 @@
 .portal-return,
 .back-button {
+  --return-accent: #8b3443;
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  z-index: 1000;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -36,7 +41,7 @@
   height: 25px;
   border-radius: 50%;
   color: #fff;
-  background: #8b3443;
+  background: var(--return-accent);
   font-family: Arial, sans-serif;
   font-size: 14px;
   font-style: normal;
@@ -50,11 +55,23 @@
 .back-button:focus-visible {
   color: #24364a;
   background: #fff;
-  border-color: rgba(139, 52, 67, .5);
+  border-color: color-mix(in srgb, var(--return-accent) 55%, transparent);
   box-shadow: 0 12px 30px rgba(35, 48, 72, .16), 0 0 0 3px rgba(139, 52, 67, .08);
   transform: translateY(-1px);
   outline: none;
 }
+
+.portal-return:hover i,
+.portal-return:focus-visible i,
+.back-button:hover i,
+.back-button:focus-visible i {
+  color: #fff;
+  background: var(--return-accent);
+}
+
+.portal-return--student { --return-accent: #1769c2; }
+.portal-return--spider { --return-accent: #7c3aed; }
+.experience-header { min-height: 44px; }
 
 @media (max-width: 640px) {
   .portal-return,
@@ -65,6 +82,8 @@
     gap: 8px;
     font-size: 12px;
   }
+
+  .experience-header { min-height: 40px; }
 
   .portal-return i,
   .back-button i {
